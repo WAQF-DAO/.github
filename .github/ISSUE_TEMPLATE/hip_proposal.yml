@@ -1,0 +1,114 @@
+name: "Hisbah Improvement / RWA Proposal (HIP)"
+description: "Submit a Dual-Chamber Digital Hisbah governance proposal (HIP) or productive RWA tranche for AI CIO & DPS/SSB screening"
+title: "[HIP-XX] "
+labels:
+  - "hisbah-proposal"
+  - "shariah-review"
+  - "rwa-forensic"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit a **Hisbah Improvement Proposal (HIP)** or productive **Real-World Asset (RWA)** deployment tranche for **Chamber 1 (Meritocratic Assembly)** and **Chamber 2 (Shariah Supervisory Board / DPS)** review.
+        All capital proposals must satisfy **AAOIFI SS 60**, **PSAK 412**, **UU No. 41/2004**, **AI CIO 9-Point Forensic Sentinel** (`RRR <= 0.50:1`), and **UU PDP (`Law No. 27/2022`)** zero-PII rules.
+
+  - type: dropdown
+    id: proposal_type
+    attributes:
+      label: "Proposal Category"
+      description: "Select the governance or capital allocation classification for this HIP."
+      options:
+        - "Productive RWA Capital Deployment"
+        - "Istibdal Asset Substitution (>= 102% KJPP Parity)"
+        - "Protocol / Smart Contract Parameter Upgrade"
+        - "Shariah / PSAK 412 Governance Standard"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: target_pool
+    attributes:
+      label: "Target Endowment Pool"
+      description: "Select the Genesis Endowment Pool or protocol-wide scope."
+      options:
+        - "WPUD — Vannamei Aquaculture RWA"
+        - "WPUM — Multi-Sector Productive & Sovereign CWLS"
+        - "WPAIR — Clean Water Infrastructure"
+        - "WPPAL — Humanitarian Perpetual Endowment"
+        - "WPMAS — Mosque, Madrasah & Qur'anic Education"
+        - "Protocol-Wide (Cross-Pool)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: akad_structure
+    attributes:
+      label: "Primary Shariah Contract (Akad) Structure"
+      description: "Specify the underlying jurisprudential structure governing principal protection."
+      options:
+        - "Hybrid Ijarah + Qardh Hasan (Principal Protected)"
+        - "Sovereign CWLS Sukuk (SWR Series)"
+        - "Back-to-Back PO Murabahah"
+        - "Istisna' Infrastructure + Community O&M Reserve"
+        - "Istibdal Substitution (AAOIFI SS 60 Cl. 10/1/2-5)"
+        - "Non-Capital Protocol Governance HIP"
+    validations:
+      required: true
+
+  - type: input
+    id: proposer_entity
+    attributes:
+      label: "Institutional Proposer / Nazhir & WaqfIdentitySBT Role"
+      description: "Provide public institutional name, STBPN BWI or Awqaf charter reference, and WaqfIdentitySBT role. Never enter personal NIK, phone numbers, or private keys."
+      placeholder: "e.g., Yayasan Amal Produktif Indonesia (STBPN BWI 3.3.00386) — RoleBadge.NAZHIR_CERTIFIED"
+    validations:
+      required: true
+
+  - type: textarea
+    id: economics_summary
+    attributes:
+      label: "Executive Summary, Capital Scope (IDR) & Waterfall Economics"
+      description: "Include capital scope (IDR), PSAK 412 waterfall split (Sinking Fund >= 10%, Mauquf 'Alaih >= 50%, Nazhir <= 10%), verified off-taker / collateral structure, and projected SROI."
+      placeholder: |
+        - Capital Scope (IDR):
+        - Waterfall Split (Sinking Fund % / Mauquf 'Alaih % / Nazhir %):
+        - Off-Taker & Collateral / Principal Protection Mechanism:
+        - Projected Net Cash Yield & SROI:
+    validations:
+      required: true
+
+  - type: textarea
+    id: ai_cio_output
+    attributes:
+      label: "AI CIO 9-Point Forensic Sentinel Output"
+      description: "Paste the summary output from `python3 -m cio_sentinel.cli audit <proposal.json>` (verdict, risk score, biological/engineering physics, CAPEX variance, and RRR <= 0.50:1). Enter `N/A` only for non-capital protocol HIPs."
+      placeholder: "Verdict: PASS | Risk Score: 14/100 | FCR: 1.38 | CAPEX Variance: +2.1% | RRR: 0.42:1 (or N/A for non-capital HIP)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: shariah_legal_basis
+    attributes:
+      label: "Shariah, Statutory & Field Verification Basis"
+      description: "Cite relevant AAOIFI SS 60 / GS 13 clauses, PSAK 412 paragraphs, UU No. 41/2004 rules, KJPP appraisal report hash (for Istibdal >= 102% parity), and BAST field attestation criteria."
+      placeholder: |
+        - AAOIFI / DSN-MUI / PSAK 412 References:
+        - KJPP Appraisal Report Hash (if Istibdal):
+        - BAST Beneficiary Attestation & Verification Criteria:
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: compliance_attestations
+    attributes:
+      label: "Mandatory Protocol & Shariah Invariants Attestation"
+      description: "Confirm all four non-negotiable WAQF DAO guarantees before submission."
+      options:
+        - label: "Ownerless Principal Preservation (AAOIFI SS 60 Cl. 2/4/2): No unprotected principal erosion, no admin sweep(), and no equipment reversion to operator at contract maturity."
+          required: true
+        - label: "Statutory Waterfall Cap (UU No. 41/2004): Nazhir operational fee <= 10.00% (1000 bps), Sinking Fund >= 10.00%, Mauquf 'Alaih >= 50.00% gated behind BAST attestation, and zero double-Nazhir stacking."
+          required: true
+        - label: "Chamber 2 SSB Governance & Zero-Burn Capture: Proposal enters the mandatory 21-day DPS/SSB review window; any veto captures the good-faith deposit directly into permanent principal (never burned)."
+          required: true
+        - label: "Zero-Spill & UU PDP Privacy Compliance (Law No. 27/2022): This public issue contains zero raw donor PII, NIK, contact details, private keys, or credentials."
+          required: true

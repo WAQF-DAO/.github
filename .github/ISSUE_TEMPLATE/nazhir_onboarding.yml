@@ -1,0 +1,95 @@
+name: "Federated Nazhir Node Onboarding"
+description: "Apply to onboard as a federated Nazhir node (FWP, ANI, or global Awqaf board) running Odoo waqf_dao_oracle"
+title: "[Nazhir Onboarding] "
+labels:
+  - "nazhir-onboarding"
+  - "triage"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Apply to join the **WAQF DAO Federated Nazhir Network** per [`docs/FEDERATED_NAZHIR_ONBOARDING.md`](https://github.com/WAQF-DAO/waqf-dao/blob/main/docs/FEDERATED_NAZHIR_ONBOARDING.md).
+        Federated Nazhir institutions retain **100% sovereign custody** of domestic legal titles (`AIW`/`SHW`), LKS-PWU bank accounts, and local donor PII inside their own `npo-odoo-docker` PostgreSQL database, while publishing salted SHA-256 **PSAK 412 / AAOIFI FAS 37** Merkle audit roots to Base L2.
+
+  - type: input
+    id: institution_name
+    attributes:
+      label: "Institution Legal Name"
+      description: "Official registered name of the Nazhir foundation, Awqaf board, mosque/university trust, or accredited audit entity."
+      placeholder: "e.g., Yayasan Wakaf Produktif Nusantara"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: institution_profile
+    attributes:
+      label: "Institutional Profile"
+      description: "Select the institutional category matching your statutory charter."
+      options:
+        - "Indonesian Registered Nazhir (FWP / ANI / BWI STBPN)"
+        - "Malaysian / GCC Awqaf Board (SIRC / Awqaf Ministry)"
+        - "Mosque / University Endowment Trust (WPMAS / Campus)"
+        - "Accredited Shariah Scholar / KJPP / BAST Impact Validator"
+    validations:
+      required: true
+
+  - type: input
+    id: registration_ref
+    attributes:
+      label: "Statutory Registration / Charter Reference"
+      description: "Provide public institutional registration identifier only (e.g., STBPN BWI number, Awqaf charter ID, or foundation deed number). Do not submit personal NIKs or private documents."
+      placeholder: "e.g., STBPN BWI 3.3.XXXXX or Awqaf Charter Ref"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: accounting_standard
+    attributes:
+      label: "Accounting & Financial Reporting Standard"
+      description: "Select the endowment accounting standard used for trial balance snapshots."
+      options:
+        - "PSAK 412 (Indonesia — 5 Components)"
+        - "AAOIFI FAS 37 / SS 60"
+        - "Transitioning to PSAK 412 / AAOIFI FAS 37"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: erp_readiness
+    attributes:
+      label: "Odoo ERP & Merkle Oracle Readiness"
+      description: "Indicate your current deployment readiness for `waqf_dao_oracle` or `packages/oracle-bridge`."
+      options:
+        - "Already running npo-odoo-docker (Odoo 20.0 / 19.0)"
+        - "Planning to deploy npo-odoo-docker + waqf_dao_oracle"
+        - "External ERP + packages/oracle-bridge CLI"
+        - "Requesting technical onboarding guidance"
+    validations:
+      required: true
+
+  - type: textarea
+    id: endowment_scope
+    attributes:
+      label: "Endowment Pools, External Audit History & Monthly Epoch Scope"
+      description: "Describe target endowment pools (WPUD, WPUM, WPAIR, WPPAL, WPMAS, or dedicated pool), KAP/statutory audit track record, and expected monthly snapshot volume."
+      placeholder: |
+        - Target Pools & Real-Sector Programs:
+        - External Audit History (e.g., KAP WTP FY 2023-2025):
+        - Expected Monthly Merkle Leaf Volume & Designated DPO/DPS Contact Role:
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: onboarding_commitments
+    attributes:
+      label: "Federated Node Governance & UU PDP Commitments"
+      description: "Confirm institutional alignment with WAQF DAO accreditation requirements."
+      options:
+        - label: "PSAK 412 par. 17 / AAOIFI SS 60 Entity Isolation: Endowment principal is ring-fenced from corporate balance sheets and LKS-PWU/Awqaf custody accounts are non-commingled."
+          required: true
+        - label: "UU PDP / GDPR Data Protection Commitment: A Data Protection Officer (DPO) is designated, raw PII stays strictly inside local PostgreSQL, and production nodes will provision a private host-vaulted WAQF_ORACLE_PDP_SALT."
+          required: true
+        - label: "Non-Transferable ERC-5192 Credentialing: Governance participation uses soulbound WaqfIdentitySBT credentials (capped quadratic weight MAX_VOTING_WEIGHT = 100) with zero tradable governance tokens."
+          required: true
+        - label: "Public Submission Hygiene: This application contains zero raw donor PII, personal NIK, phone numbers, emails, private salts, or credentials."
+          required: true

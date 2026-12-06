@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Private Security & Shariah-Invariant Vulnerability Disclosure"
+    url: "https://github.com/WAQF-DAO/waqf-dao/security/advisories/new"
+    about: "Report smart contract, Merkle oracle, or UU PDP vulnerabilities privately; never open a public issue."
+  - name: "Live Institutional Explorer & WebCrypto Verifier"
+    url: "https://waqf-dao-explorer.pages.dev"
+    about: "Inspect Genesis Endowment Pools, simulate PSAK 412 waterfalls, and verify Merkle proofs in-browser."
+  - name: "Whitepapers, Fiqh of Code & Federated Nazhir Docs"
+    url: "https://github.com/WAQF-DAO/waqf-dao/tree/main/docs"
+    about: "Review EN/ID Whitepapers, Fiqh of Code traceability matrix, Dual-Nexus Legal Blueprint, and Odoo onboarding guide."

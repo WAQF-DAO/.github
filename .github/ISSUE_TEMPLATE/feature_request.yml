@@ -1,0 +1,55 @@
+name: "Enhancement / Feature Request"
+description: "Propose an engineering or documentation enhancement across WAQF DAO repositories"
+title: "[Enhancement] "
+labels:
+  - "enhancement"
+  - "triage"
+body:
+  - type: dropdown
+    id: target_module
+    attributes:
+      label: "Target Module / Area"
+      description: "Select the primary component this enhancement targets."
+      options:
+        - "packages/contracts (Smart Contracts)"
+        - "packages/oracle-bridge (Merkle Oracle & Relayer)"
+        - "packages/ai-cio-sentinel (AI CIO Forensic Engine)"
+        - "odoo-addons/waqf_dao_oracle (Odoo ERP Module)"
+        - "apps/explorer (Web3 Explorer & Verifier UI)"
+        - "docs / brand / Governance Templates"
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: "Problem Statement & Motivation"
+      description: "Explain the institutional, engineering, or usability gap this enhancement addresses."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed_solution
+    attributes:
+      label: "Proposed Implementation"
+      description: "Outline the proposed API, smart contract function, UI behavior, or documentation change."
+    validations:
+      required: true
+
+  - type: textarea
+    id: invariant_impact
+    attributes:
+      label: "Shariah, PSAK 412 & Cross-Language Merkle Parity Impact"
+      description: "Explain how this change preserves AAOIFI SS 60 principal lock, UU No. 41/2004 fee caps, bit-for-bit 0x00/0x01 Merkle parity, and UU PDP privacy."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: preflight_checks
+    attributes:
+      label: "Pre-Submission Checklist"
+      options:
+        - label: "I searched existing docs, whitepapers, and open issues to avoid duplicates."
+          required: true
+        - label: "This submission contains zero raw PII, private salts, or secret credentials."
+          required: true

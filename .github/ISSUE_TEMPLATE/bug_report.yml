@@ -1,0 +1,72 @@
+name: "Bug / Technical Defect Report"
+description: "Report a non-security bug in Smart Contracts, Oracle Bridge, AI CIO Sentinel, Odoo Addon, Explorer UI, or Docs"
+title: "[Bug] "
+labels:
+  - "bug"
+  - "triage"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Security Notice:** If this issue involves a smart contract exploit, vault principal leak, Merkle verification bypass, or UU PDP PII exposure, **do NOT submit a public issue**. Report privately via [GitHub Security Advisories](https://github.com/WAQF-DAO/waqf-dao/security/advisories/new) per `SECURITY.md`.
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: "Affected Module / Component"
+      description: "Select the package or surface where the defect occurs."
+      options:
+        - "packages/contracts (Solidity / Foundry)"
+        - "packages/oracle-bridge (Python CLI & Merkle Bridge)"
+        - "packages/ai-cio-sentinel (9-Point Forensic & Laya Triage)"
+        - "odoo-addons/waqf_dao_oracle (Odoo 20.0 / 19.0 Module)"
+        - "apps/explorer (React 19 Web3 Explorer & WebCrypto Verifier)"
+        - "docs / brand / .github"
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: "Commit Hash or Release Version"
+      description: "Specify the git commit SHA, release tag (e.g., v0.1.0), or live URL."
+      placeholder: "e.g., v0.1.0 or commit SHA"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps_to_reproduce
+    attributes:
+      label: "Steps to Reproduce"
+      description: "Provide minimal deterministic steps, CLI command, or Forge/Python test case to reproduce the bug."
+      placeholder: |
+        1. Run `...`
+        2. Input `...`
+        3. Observe `...`
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_vs_actual
+    attributes:
+      label: "Expected vs. Actual Behavior"
+      description: "Describe what should happen (including expected Shariah/PSAK 412/Merkle invariant) and what actually occurred."
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment_logs
+    attributes:
+      label: "Environment & Redacted Logs"
+      description: "Include OS, runtime versions (Foundry/Python/Node/Odoo), and redacted error output."
+      placeholder: "OS / Foundry / Python / Node / Browser version + sanitized stack trace"
+
+  - type: checkboxes
+    id: hygiene_confirm
+    attributes:
+      label: "Security & Privacy Confirmation"
+      options:
+        - label: "I confirm this is a non-security defect (security issues belong in Private Security Advisories)."
+          required: true
+        - label: "I confirm all logs and snippets are scrubbed of raw PII, NIK, private salts, and API keys/tokens (UU PDP & Zero-Spill)."
+          required: true
